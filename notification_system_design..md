@@ -82,7 +82,21 @@ Response format:
   ]
 }
 ```
+## System Workflow (Evaluation Stages)
 
+The application is architected to follow a strict 6-stage lifecycle to ensure secure and optimized data processing:
+
+1. **Stage 1: Registration** The system initially performs a one-time handshake with the evaluation server to register the developer's identity and retrieve unique credentials.
+
+2. **Stage 2: Authentication** Using the `CLIENT_ID` and `CLIENT_SECRET`, the service authenticates with the `/auth` endpoint to obtain a time-limited **Bearer Access Token**.
+
+3. **Stage 3: Data Retrieval** The service uses the authorized token to fetch raw data from two distinct streams: `/depots` (available mechanic hours) and `/vehicles` (repair task details).
+
+4. **Stage 4: Core Logic (Optimization)** The application implements a **0/1 Knapsack Algorithm** using Dynamic Programming. It calculates the most efficient combination of tasks to maximize "Total Impact" while staying within the specific "Mechanic Hour" constraint of each depot.
+
+5. **Stage 5: Mandatory Internal Logging** A custom **Logging Middleware** is integrated into the core services. It sends real-time status updates (Auth status, Fetch success, Algorithm completion) back to the evaluation server to track the system's internal lifecycle.
+
+6. **Stage 6: API Delivery** The optimized data is bundled into a clean JSON response and served via the `/api/schedule` endpoint, providing the final maintenance plan. 
 ## Images
 
 ### Image 1: Auth request with client ID and secret
